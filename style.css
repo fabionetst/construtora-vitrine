@@ -60,7 +60,7 @@ body {
 }
 
 img {
-  display: block;
+  display: grid;
   max-width: 100%;
   height: auto;
 }
@@ -102,10 +102,11 @@ footer[id] {
    Botões (área de toque mínima de 44px)
    ========================================================================== */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  grid-auto-flow: column;
   gap: 0.5rem;
+  width: fit-content;
   min-height: var(--altura-toque);
   padding: 0.625rem 1.25rem;
   border: 2px solid transparent;
@@ -163,7 +164,8 @@ footer[id] {
 }
 
 .header-content {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -175,13 +177,14 @@ footer[id] {
   font-weight: 800;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  display: inline-flex;
+  display: grid;
   align-items: center;
   min-height: var(--altura-toque);
 }
 
 .nav-list {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
   align-items: center;
   gap: 0.25rem;
   list-style: none;
@@ -190,7 +193,7 @@ footer[id] {
 }
 
 .nav-link {
-  display: inline-flex;
+  display: grid;
   align-items: center;
   min-height: var(--altura-toque);
   padding: 0 0.625rem;
@@ -254,16 +257,18 @@ footer[id] {
    Seção de Imóveis e barra de filtros
    ========================================================================== */
 .filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  justify-content: start;
   gap: 0.625rem;
   margin-bottom: 1.75rem;
+  overflow-x: auto;
 }
 
 .filter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   min-height: var(--altura-toque);
   padding: 0.5rem 1.125rem;
   border: 2px solid var(--cor-borda);
@@ -310,8 +315,8 @@ footer[id] {
    Card de imóvel (.card-imovel)
    ========================================================================== */
 .card-imovel {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr;
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-md);
@@ -337,9 +342,9 @@ footer[id] {
 }
 
 .card-imovel-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  align-content: start;
   gap: 0.5rem;
   padding: 1.25rem;
 }
@@ -367,14 +372,15 @@ footer[id] {
 }
 
 .card-imovel-acoes {
-  margin-top: auto;
+  align-self: end;
 }
 
 /* Badges de status */
 .badge-status {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  align-self: start;
   padding: 0.25rem 0.625rem;
   border-radius: var(--raio-pill);
   font-size: 0.75rem;
@@ -492,8 +498,8 @@ footer[id] {
 }
 
 .social-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
   gap: 0.625rem;
   list-style: none;
   margin: 0;
@@ -501,9 +507,8 @@ footer[id] {
 }
 
 .social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   min-height: var(--altura-toque);
   padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -568,6 +573,13 @@ footer[id] {
   .footer-content {
     grid-template-columns: 1.4fr 1fr;
     align-items: start;
+  }
+
+  .social-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: start;
   }
 }
 
