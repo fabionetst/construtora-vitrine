@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Variáveis CSS — Paleta de Confiança (Construtora Modelo)
+   ========================================================================== */
+:root {
+  /* Cores principais */
+  --cor-fundo: #F8F9FA;          /* Fundo gelo */
+  --cor-superficie: #FFFFFF;     /* Cards e superfícies elevadas */
+  --cor-texto: #1E293B;          /* Texto e header grafite-azul */
+  --cor-texto-suave: #475569;    /* Textos secundários */
+  --cor-destaque: #D97706;       /* Terracota para CTAs e destaques */
+  --cor-destaque-hover: #B45309; /* Terracota escurecido no hover */
+  --cor-whatsapp: #16A34A;       /* Verde WhatsApp */
+  --cor-whatsapp-hover: #15803D; /* Verde escurecido no hover */
+
+  /* Bordas e sombras */
+  --cor-borda: #E2E8F0;
+  --sombra-card: 0 2px 8px rgba(30, 41, 59, 0.06);
+  --sombra-card-hover: 0 8px 24px rgba(30, 41, 59, 0.12);
+
+  /* Status dos imóveis (badges) */
+  --cor-status-venda-bg: #DCFCE7;
+  --cor-status-venda-texto: #166534;
+  --cor-status-reservado-bg: #FEF9C3;
+  --cor-status-reservado-texto: #854D0E;
+  --cor-status-vendido-bg: #E2E8F0;
+  --cor-status-vendido-texto: #475569;
+
+  /* Layout, tipografia e ritmo */
+  --fonte-principal: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --raio-sm: 6px;
+  --raio-md: 12px;
+  --raio-pill: 999px;
+  --altura-toque: 44px;
+  --largura-container: 1200px;
+  --altura-header: 64px;
+  --transicao: 0.2s ease;
+}
+
+/* ==========================================================================
+   Reset básico e estilos globais
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* Compensa a altura do header sticky ao navegar por âncoras */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--altura-header) + 16px);
+}
+
+/* Utilitário de container centralizado */
+.container {
+  width: 100%;
+  max-width: var(--largura-container);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* ==========================================================================
+   Botões (área de toque mínima de 44px)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--altura-toque);
+  padding: 0.625rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--raio-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao), transform var(--transicao);
+}
+
+.btn-primary {
+  background-color: var(--cor-destaque);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--cor-destaque-hover);
+}
+
+.btn-whatsapp {
+  width: 100%;
+  background-color: var(--cor-whatsapp);
+  color: #FFFFFF;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  background-color: var(--cor-whatsapp-hover);
+}
+
+.btn-indisponivel {
+  width: 100%;
+  background-color: var(--cor-status-vendido-bg);
+  color: var(--cor-status-vendido-texto);
+  cursor: not-allowed;
+}
+
+.btn-indisponivel:disabled {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Cabeçalho fixo (sticky) com menu simples em linha
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--cor-texto);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--altura-header);
+}
+
+.logo {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--altura-toque);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--altura-toque);
+  padding: 0 0.625rem;
+  border-radius: var(--raio-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #F1F5F9;
+  white-space: nowrap;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Seção Hero
+   ========================================================================== */
+.hero {
+  background: linear-gradient(160deg, var(--cor-texto) 0%, #334155 100%);
+  color: #FFFFFF;
+  padding-block: 3.5rem 4rem;
+}
+
+.hero-content {
+  max-width: 44rem;
+}
+
+.hero-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.875rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.hero-subtitle {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1rem, 2.5vw, 1.1875rem);
+  color: #E2E8F0;
+}
+
+/* ==========================================================================
+   Seções genéricas
+   ========================================================================== */
+.section {
+  padding-block: 3rem;
+}
+
+.section-title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--cor-texto);
+}
+
+/* ==========================================================================
+   Seção de Imóveis e barra de filtros
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-toque);
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao);
+}
+
+.filter-btn:hover {
+  border-color: var(--cor-texto);
+}
+
+/* Estado ativo do botão de filtro */
+.filter-btn.ativo {
+  background-color: var(--cor-texto);
+  border-color: var(--cor-texto);
+  color: #FFFFFF;
+}
+
+/* Grid responsivo de imóveis: 1 col (mobile), 2 (>= 640px), 3 (>= 1024px) */
+.imoveis-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Mensagem de estado vazio caso nenhum imóvel corresponda ao filtro */
+.imoveis-vazio {
+  grid-column: 1 / -1;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  background-color: var(--cor-superficie);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-md);
+}
+
+/* ==========================================================================
+   Card de imóvel (.card-imovel)
+   ========================================================================== */
+.card-imovel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.card-imovel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-card-hover);
+}
+
+.card-imovel-media {
+  position: relative;
+  background-color: #E2E8F0;
+}
+
+.card-imovel img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card-imovel-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.card-imovel-titulo {
+  margin-bottom: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cor-texto);
+}
+
+.card-imovel-local,
+.card-imovel-detalhes {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  color: var(--cor-texto-suave);
+}
+
+.card-imovel-preco {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-texto);
+}
+
+.card-imovel-acoes {
+  margin-top: auto;
+}
+
+/* Badges de status */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--raio-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Quando o badge estiver posicionado sobre a imagem (.card-imovel-media) */
+.card-imovel-media .badge-status {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+}
+
+/* À venda: verde */
+.badge-a-venda {
+  background-color: var(--cor-status-venda-bg);
+  color: var(--cor-status-venda-texto);
+}
+
+/* Reservado: amarelo */
+.badge-reservado {
+  background-color: var(--cor-status-reservado-bg);
+  color: var(--cor-status-reservado-texto);
+}
+
+/* Vendido: cinza */
+.badge-vendido {
+  background-color: var(--cor-status-vendido-bg);
+  color: var(--cor-status-vendido-texto);
+}
+
+/* ==========================================================================
+   Seção Sobre / Diferenciais
+   ========================================================================== */
+.sobre {
+  background-color: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.diferenciais-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.diferencial-card {
+  padding: 1.5rem;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cor-destaque);
+  border-radius: var(--raio-md);
+}
+
+.diferencial-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.diferencial-text {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================================
+   Rodapé / Contato
+   ========================================================================== */
+.footer {
+  background-color: var(--cor-texto);
+  color: #F1F5F9;
+  padding-top: 2.5rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-subtitle {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-text {
+  margin-bottom: 0.5rem;
+  color: #CBD5E1;
+}
+
+.footer-link {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: #FCD34D;
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--altura-toque);
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--raio-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #CBD5E1;
+}
+
+.footer-bottom p {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Media Queries (Mobile-First)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.1875rem;
+  }
+
+  .nav-list {
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    padding-inline: 0.875rem;
+  }
+
+  .hero {
+    padding-block: 4.5rem 5rem;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  /* 2 colunas de imóveis em telas >= 640px */
+  .imoveis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-content {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .diferenciais-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 3 colunas de imóveis em telas >= 1024px */
+  .imoveis-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

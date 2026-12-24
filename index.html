@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Construtora Modelo: casas e apartamentos com financiamento facilitado, entrega garantida e atendimento direto.">
+  <title>Construtora Modelo | Imóveis Residenciais</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho principal com logo em texto e navegação -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#topo" class="logo">Construtora Modelo</a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#imoveis" class="nav-link">Imóveis</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Seção Hero: proposta de valor e chamada para ação -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero-content">
+        <h1 id="hero-titulo" class="hero-title">Seu novo imóvel construído com transparência e qualidade</h1>
+        <p class="hero-subtitle">Casas e apartamentos planejados para o conforto da sua família, com acompanhamento direto do início à entrega das chaves.</p>
+        <a href="#imoveis" class="btn btn-primary">Ver imóveis</a>
+      </div>
+    </section>
+
+    <!-- Seção de Imóveis: barra de filtros e container dinâmico preenchido via TypeScript -->
+    <section id="imoveis" class="section imoveis" aria-labelledby="imoveis-titulo">
+      <div class="container">
+        <h2 id="imoveis-titulo" class="section-title">Nossos Imóveis</h2>
+
+        <!-- Barra de filtros: o script em TypeScript lê o atributo data-filter -->
+        <div class="filters" role="group" aria-label="Filtrar imóveis por status">
+          <button type="button" class="filter-btn ativo" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="disponivel" aria-pressed="false">À venda</button>
+          <button type="button" class="filter-btn" data-filter="vendido" aria-pressed="false">Vendido</button>
+        </div>
+
+        <!-- Container vazio onde os cards de imóveis serão renderizados dinamicamente -->
+        <div id="lista-imoveis" class="imoveis-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Seção Sobre: diferenciais da construtora -->
+    <section id="sobre" class="section sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <h2 id="sobre-titulo" class="section-title">Por que escolher a Construtora Modelo</h2>
+
+        <div class="diferenciais-grid">
+          <article class="diferencial-card">
+            <h3 class="diferencial-title">Financiamento facilitado</h3>
+            <p class="diferencial-text">Apoiamos você na simulação e na documentação para aprovar seu financiamento com mais tranquilidade.</p>
+          </article>
+
+          <article class="diferencial-card">
+            <h3 class="diferencial-title">Entrega garantida</h3>
+            <p class="diferencial-text">Cronograma claro e compromisso em contrato para você receber seu imóvel dentro do prazo combinado.</p>
+          </article>
+
+          <article class="diferencial-card">
+            <h3 class="diferencial-title">Atendimento direto</h3>
+            <p class="diferencial-text">Fale diretamente com os responsáveis pela obra, sem burocracia, do primeiro contato até a entrega.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com informações de contato e redes sociais -->
+  <footer id="contato" class="footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <h2 class="footer-title">Contato</h2>
+        <p class="footer-text"><strong>Região de atendimento:</strong> Vale do Itajaí e Litoral Norte – SC</p>
+        <p class="footer-text">
+          <strong>Telefone:</strong>
+          <a href="tel:+5547999990000" class="footer-link">(47) 99999-0000</a>
+        </p>
+      </div>
+
+      <div class="footer-social">
+        <h3 class="footer-subtitle">Redes sociais</h3>
+        <ul class="social-list" aria-label="Links para redes sociais">
+          <li><a href="#" class="social-link" aria-label="Instagram da Construtora Modelo">Instagram</a></li>
+          <li><a href="#" class="social-link" aria-label="Facebook da Construtora Modelo">Facebook</a></li>
+          <li><a href="#" class="social-link" aria-label="WhatsApp da Construtora Modelo">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Construtora Modelo. Projeto fictício para demonstração.</p>
+    </div>
+  </footer>
+
+  <!-- Script principal compilado do TypeScript -->
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
